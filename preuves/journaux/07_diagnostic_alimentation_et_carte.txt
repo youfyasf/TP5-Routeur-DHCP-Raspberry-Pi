@@ -1,0 +1,44 @@
+# TP5 réel - Diagnostic : alimentation, puis carte micro SD
+
+## Alimentation (1er chargeur) : LED rouge clignotante, sous-tension enregistrée
+ssir@rpi-ssir:~ $ vcgencmd get_throttled
+throttled=0x50000
+# bit 16 = sous-tension survenue depuis le démarrage ; bit 18 = limitation survenue
+# -> remplacement par un chargeur USB-C 5,2 V / 2,4 A (captures 03 et 04)
+
+## Avec le nouveau chargeur : un seul épisode bref, au démarrage (pic de l'adaptateur USB)
+ssir@rpi-ssir:~ $ dmesg | grep -iE "voltage|hwmon"
+[  114.164709] hwmon hwmon1: Undervoltage detected!
+[  116.254587] hwmon hwmon1: Voltage normalised
+ssir@rpi-ssir:~ $ for i in $(seq 10); do vcgencmd get_throttled; sleep 1; done
+throttled=0x50000   (x10 : aucun bit "en cours" -> pas de sous-tension permanente)
+
+## Ancienne carte, dès ce matin : dmesg après le premier redémarrage raté
+ssir@rpi-ssir:~ $ sudo dmesg | grep -iE "ext4|mmc0|i/o error|under-voltage" | tail -n 10
+[    9.338020] mmc0: new high speed SDHC card at address 2167
+[    9.366333] mmcblk0: mmc0:2167 APPSD 31.3 GiB
+[   86.770808] EXT4-fs (mmcblk0p2): mounted filesystem 6673422d-04c6-4ae8-8fac-98dfe1554ea3 ro with ordered data mode. Quota mode: none.
+[  113.379464] EXT4-fs (mmcblk0p2): re-mounted 6673422d-04c6-4ae8-8fac-98dfe1554ea3 r/w.
+[  117.197699] EXT4-fs error (device mmcblk0p2): ext4_validate_block_bitmap:427: comm ext4lazyinit: bg 113: bad block bitmap checksum
+[  117.279241] EXT4-fs error (device mmcblk0p2): ext4_validate_block_bitmap:427: comm ext4lazyinit: bg 245: bad block bitmap checksum
+# -> carte identifiée "APPSD" (nom générique, sans marque) ; métadonnées EXT4 déjà incohérentes
+
+## Image neuve sur la même carte : erreur EXT4 dès le démarrage (capture 20)
+EXT4-fs error (device mmcblk0p2): __ext4_find_entry:1626: inode #17066: ...
+[FAILED] Failed to start NetworkManager.service / systemd-logind.service / polkit.service ...
+
+## Test de la carte sur le PC Ubuntu (f3, destructif)
+yousfi@router:/tmp$ sudo f3probe --destructive --time-ops /dev/mmcblk0
+F3 probe 8.0
+Bad news: The device `/dev/mmcblk0' is damaged
+
+Device geometry:
+	         *Usable* size: 0.00 Byte (0 blocks)
+	        Announced size: 31.25 GB (65536000 blocks)
+	                Module: 32.00 GB (2^35 Bytes)
+	Approximate cache size: 31.00 MB (63488 blocks), need-reset=no
+	   Physical block size: 512.00 Byte (2^9 Bytes)
+
+Probe time: 1'35"
+# -> conclusion : carte micro SD défectueuse (cause principale), aggravée par l'alimentation.
+#    Carte remplacée par une carte 32 Go SDHC neuve de marque.

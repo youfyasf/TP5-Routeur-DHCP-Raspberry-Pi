@@ -1,0 +1,34 @@
+# TP5 réel - Premier accès au Raspberry Pi et inventaire matériel (lundi 14 et mardi 15 décembre)
+
+## Accès depuis le PC Windows (PowerShell)
+PS C:\Users\yousfi> ping 192.168.1.31
+Réponse de 192.168.1.31 : octets=32 temps=3 ms TTL=64
+Réponse de 192.168.1.31 : octets=32 temps=1 ms TTL=64
+Réponse de 192.168.1.31 : octets=32 temps=2 ms TTL=64
+Réponse de 192.168.1.31 : octets=32 temps=2 ms TTL=64
+    Paquets : envoyés = 4, reçus = 4, perdus = 0 (perte 0%),
+PS C:\Users\yousfi> ssh ssir@192.168.1.31
+Linux rpi-ssir 6.18.65+rpt-rpi-v6 #1 Raspbian 1:6.18.65-1+rpt1 (2026-11-27) armv6l
+
+## Adaptateur USB -> RJ45 branché sur le Pi
+ssir@rpi-ssir:~ $ lsusb
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 001 Device 002: ID 0424:9514 Microchip Technology, Inc. (formerly SMSC) SMC9514 Hub
+Bus 001 Device 003: ID 0424:ec00 Microchip Technology, Inc. (formerly SMSC) SMSC9512/9514 Fast Ethernet Adapter
+Bus 001 Device 004: ID 2109:2820 VIA Labs, Inc. VL820 Hub
+Bus 001 Device 005: ID 06c4:c412 Bizlink International Corp. DELL DA300
+Bus 001 Device 006: ID 0bda:8153 Realtek Semiconductor Corp. RTL8153 Gigabit Ethernet Adapter
+ssir@rpi-ssir:~ $ ip -br a
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+eth0             UP             192.168.1.31/24 metric 1024 2a01:cb19:xxxx:xxxx:ba27:ebff:fe8b:de2b/64 fe80::ba27:ebff:fe8b:de2b/64
+eth1             DOWN
+# -> eth0 = port intégré (SMSC9514), côté salle ; eth1 = adaptateur DA300 (RTL8153), côté LAN
+
+## Câble vers le PC Ubuntu détecté
+ssir@rpi-ssir:~ $ sudo ip link set eth1 up
+ssir@rpi-ssir:~ $ cat /sys/class/net/eth1/carrier
+1
+ssir@rpi-ssir:~ $ nmcli device
+Error: NetworkManager is not running.
+ssir@rpi-ssir:~ $ vcgencmd get_throttled
+throttled=0x50000

@@ -1,0 +1,37 @@
+# TP5 réel - Routage et NAT (configs/systemd/nat-ssir.*), puis tests depuis le PC Ubuntu
+
+ssir@rpi-ssir:~ $ sudo sysctl -p /etc/sysctl.d/99-router.conf
+net.ipv4.ip_forward = 1
+Created symlink '/etc/systemd/system/multi-user.target.wants/nat-ssir.service' → '/etc/systemd/system/nat-ssir.service'.
+ssir@rpi-ssir:~ $ sudo iptables -L FORWARD -n -v
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination
+    1    60 ACCEPT     all  --  br0    eth0    0.0.0.0/0            0.0.0.0/0            ctstate NEW,RELATED,ESTABLISHED
+    0     0 ACCEPT     all  --  eth0   br0     0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+ssir@rpi-ssir:~ $ sudo iptables -t nat -L POSTROUTING -n -v
+Chain POSTROUTING (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination
+    1   136 MASQUERADE  all  --  *      eth0    0.0.0.0/0            0.0.0.0/0
+
+## PC Ubuntu (Wi-Fi coupé : tout le trafic passe par le câble vers le Pi)
+yousfi@router:~$ ping -c 2 192.168.51.1
+64 bytes from 192.168.51.1: icmp_seq=1 ttl=64 time=0.897 ms
+64 bytes from 192.168.51.1: icmp_seq=2 ttl=64 time=0.719 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+yousfi@router:~$ ping -c 2 8.8.8.8
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=115 time=15.7 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=115 time=15.7 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+yousfi@router:~$ ping -c 2 deb.debian.org
+PING debian.map.fastlydns.net (151.101.66.132) 56(84) bytes of data.
+64 bytes from 151.101.66.132 (151.101.66.132): icmp_seq=1 ttl=57 time=14.3 ms
+64 bytes from 151.101.66.132 (151.101.66.132): icmp_seq=2 ttl=57 time=14.3 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+yousfi@router:~$ tracepath -n -m 3 8.8.8.8
+ 1?: [LOCALHOST]                      pmtu 1500
+ 1:  192.168.51.1                                          1.184ms
+ 1:  192.168.51.1                                          0.826ms
+ 2:  192.168.1.1                                           2.002ms
+ 3:  no reply
+     Too many hops: pmtu 1500
+# -> le trafic du LAN traverse le Raspberry Pi (51.1) puis la Livebox (1.1)

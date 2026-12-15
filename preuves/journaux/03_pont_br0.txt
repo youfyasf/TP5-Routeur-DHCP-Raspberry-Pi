@@ -1,0 +1,21 @@
+# TP5 réel - Création du pont br0 (configs/networkmanager/connexions_nmcli.sh)
+
+Connection 'Wired connection 2' (1aa2ed4f-1908-3d7b-99a7-411c4de97925) successfully deleted.
+Connection 'br0' (6304ea4d-b08a-4f44-bf14-08c67bdee316) successfully added.
+Connection 'br0-eth1' (a319ff40-13c8-48ab-a400-db712ef947c1) successfully added.
+Connection successfully activated (controller waiting for ports) (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/9)
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/11)
+
+ssir@rpi-ssir:~ $ nmcli device
+DEVICE  TYPE      STATE                   CONNECTION
+eth0    ethernet  connected               wan-salle
+br0     bridge    connected               br0
+eth1    ethernet  connected               br0-eth1
+lo      loopback  connected (externally)  lo
+ssir@rpi-ssir:~ $ ip -br a
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+eth0             UP             192.168.1.31/24 2a01:cb19:xxxx:xxxx:5d6b:d356:971f:b459/64 fe80::5c82:d7:fa80:4d3d/64
+eth1             UP
+br0              UP             192.168.51.1/24 fe80::9eeb:e8ff:fec3:c153/64
+ssir@rpi-ssir:~ $ bridge link
+3: eth1: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 master br0 state forwarding priority 32 cost 100

@@ -1,0 +1,40 @@
+# TP5 réel - Incident : premier test de redémarrage (1re carte micro SD, 1er chargeur)
+
+## Après "sudo reboot"
+ssir@rpi-ssir:~ $ systemctl is-active NetworkManager dnsmasq nat-ssir
+active
+inactive
+active
+ssir@rpi-ssir:~ $ ip -br a show br0
+Device "br0" does not exist.
+ssir@rpi-ssir:~ $ vcgencmd get_throttled
+throttled=0x50000
+
+## NetworkManager a ignoré les connexions enregistrées : elles sont illisibles
+ssir@rpi-ssir:~ $ ls -l /etc/NetworkManager/system-connections/
+-rw------- 1 root root 160 Dec 15 08:48 br0-eth1.nmconnection
+-rw------- 1 root root 225 Dec 15 08:48 br0.nmconnection
+-rw------- 1 root root 232 Dec 15 08:47 wan-salle.nmconnection
+ssir@rpi-ssir:~ $ sudo journalctl -b -u NetworkManager --no-pager | grep -iE "keyfile|load|error"
+<warn>  keyfile: load: "/etc/NetworkManager/system-connections/br0.nmconnection": failed to load connection: Key file contains line "�����������…" which is not a key-value pair, group, or comment
+<warn>  keyfile: load: "/etc/NetworkManager/system-connections/wan-salle.nmconnection": failed to load connection: Key file contains line "�����������…" which is not a key-value pair, group, or comment
+<warn>  keyfile: load: "/etc/NetworkManager/system-connections/br0-eth1.nmconnection": failed to load connection: Key file contains line "�����������…" which is not a key-value pair, group, or comment
+# -> taille correcte, contenu remplacé par des octets nuls
+
+## Autres fichiers écrits dans la même période (08:43 à 09:05)
+== /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+����������������������������
+ssir@rpi-ssir:~ $ sudo dnsmasq --test
+dnsmasq: bad option at line 1 of /etc/dnsmasq.conf
+Failed to restart dnsmasq.service: Unit dnsmasq.service failed to load properly, please adjust/correct and reload service manager: Invalid argument
+
+## La base des paquets elle-même est touchée
+ssir@rpi-ssir:~ $ sudo dpkg --verify dnsmasq dnsmasq-base iptables tcpdump bind9-dnsutils network-manager
+dpkg: unrecoverable fatal error, aborting:
+ files list file for package 'dnsmasq' is missing final newline
+ssir@rpi-ssir:~ $ sudo apt install --reinstall ... dnsmasq dnsmasq-base
+Error: Unable to parse package file /var/lib/apt/extended_states (1)
+ssir@rpi-ssir:~ $ cat ~/verif-paquets.txt
+dpkg: unrecoverable fatal error, aborting:
+ files list file for package 'libip4tc2:armhf' is missing final newline
+# -> réparation abandonnée : chaque correction révélait un autre fichier corrompu

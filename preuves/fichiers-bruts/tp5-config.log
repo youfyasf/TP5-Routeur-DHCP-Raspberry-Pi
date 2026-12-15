@@ -1,0 +1,162 @@
+
+===== 12:04:42 - 0. Fuseau horaire et état de l'alimentation =====
+throttled=0x50000
+
+===== 12:04:44 - 1. Paquets (long sur un Pi 1 : 10 à 20 min) =====
+Hit:1 http://archive.raspberrypi.com/debian trixie InRelease
+Get:2 http://raspbian.raspberrypi.com/raspbian trixie InRelease [15.0 kB]
+Get:3 http://raspbian.raspberrypi.com/raspbian trixie/main armhf Packages [15.7 MB]
+Fetched 15.7 MB in 29s (534 kB/s)
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  bind9-host bind9-libs libfstrm0 libip4tc2 libip6tc2 libjemalloc2 liblmdb0
+  libmaxminddb0 libprotobuf-c1 liburcu8t64 libuv1t64
+Suggested packages:
+  resolvconf firewalld mmdb-bin
+The following NEW packages will be installed:
+  bind9-dnsutils bind9-host bind9-libs dnsmasq iptables libfstrm0 libip4tc2
+  libip6tc2 libjemalloc2 liblmdb0 libmaxminddb0 libprotobuf-c1 liburcu8t64
+  libuv1t64 tcpdump
+0 upgraded, 15 newly installed, 0 to remove and 0 not upgraded.
+Need to get 2,591 kB of archives.
+After this operation, 8,521 kB of additional disk space will be used.
+Get:1 http://raspbian.raspberrypi.com/raspbian trixie/main armhf dnsmasq all 2.91-1+deb13u2 [69.8 kB]
+Get:2 http://raspbian.raspberrypi.com/raspbian trixie/main armhf libfstrm0 armhf 0.6.1-1+b1 [18.6 kB]
+Get:4 http://raspbian.raspberrypi.com/raspbian trixie/main armhf liblmdb0 armhf 0.9.31-1+b1 [38.2 kB]
+Get:5 http://ftp.acc.umu.se/mirror/raspbian/raspbian trixie/main armhf libmaxminddb0 armhf 1.12.2-1 [24.4 kB]
+Get:3 http://mirror.as43289.net/raspbian/raspbian trixie/main armhf libjemalloc2 armhf 5.3.0-3 [213 kB]
+Get:6 http://ftp.acc.umu.se/mirror/raspbian/raspbian trixie/main armhf libprotobuf-c1 armhf 1.5.1-1 [17.7 kB]
+Get:7 http://ftp.acc.umu.se/mirror/raspbian/raspbian trixie/main armhf liburcu8t64 armhf 0.15.2-2 [68.5 kB]
+Get:9 http://raspbian.raspberrypi.com/raspbian trixie/main armhf bind9-libs armhf 1:9.20.30-1~deb13u1 [1,080 kB]
+Get:8 http://raspbian.raspberrypi.com/raspbian trixie/main armhf libuv1t64 armhf 1.50.0-2+rpi1 [138 kB]
+Get:10 http://raspbian.raspberrypi.com/raspbian trixie/main armhf bind9-host armhf 1:9.20.30-1~deb13u1 [53.6 kB]
+Get:15 http://raspbian.raspberrypi.com/raspbian trixie/main armhf tcpdump armhf 4.99.5-2+b1 [373 kB]
+Get:12 http://distrib-coffee.ipsl.jussieu.fr/pub/linux/raspbian/raspbian trixie/main armhf libip4tc2 armhf 1.8.11-2 [17.9 kB]
+Get:11 http://raspbian.raspberrypi.com/raspbian trixie/main armhf bind9-dnsutils armhf 1:9.20.30-1~deb13u1 [153 kB]
+Get:13 http://distrib-coffee.ipsl.jussieu.fr/pub/linux/raspbian/raspbian trixie/main armhf libip6tc2 armhf 1.8.11-2 [18.1 kB]
+Get:14 http://distrib-coffee.ipsl.jussieu.fr/pub/linux/raspbian/raspbian trixie/main armhf iptables armhf 1.8.11-2 [307 kB]
+Fetched 2,591 kB in 4s (706 kB/s)
+Selecting previously unselected package dnsmasq.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 67800 files and directories currently installed.)
+Preparing to unpack .../00-dnsmasq_2.91-1+deb13u2_all.deb ...
+Unpacking dnsmasq (2.91-1+deb13u2) ...
+Selecting previously unselected package libfstrm0:armhf.
+Preparing to unpack .../01-libfstrm0_0.6.1-1+b1_armhf.deb ...
+Unpacking libfstrm0:armhf (0.6.1-1+b1) ...
+Selecting previously unselected package libjemalloc2:armhf.
+Preparing to unpack .../02-libjemalloc2_5.3.0-3_armhf.deb ...
+Unpacking libjemalloc2:armhf (5.3.0-3) ...
+Selecting previously unselected package liblmdb0:armhf.
+Preparing to unpack .../03-liblmdb0_0.9.31-1+b1_armhf.deb ...
+Unpacking liblmdb0:armhf (0.9.31-1+b1) ...
+Selecting previously unselected package libmaxminddb0:armhf.
+Preparing to unpack .../04-libmaxminddb0_1.12.2-1_armhf.deb ...
+Unpacking libmaxminddb0:armhf (1.12.2-1) ...
+Selecting previously unselected package libprotobuf-c1:armhf.
+Preparing to unpack .../05-libprotobuf-c1_1.5.1-1_armhf.deb ...
+Unpacking libprotobuf-c1:armhf (1.5.1-1) ...
+Selecting previously unselected package liburcu8t64:armhf.
+Preparing to unpack .../06-liburcu8t64_0.15.2-2_armhf.deb ...
+Unpacking liburcu8t64:armhf (0.15.2-2) ...
+Selecting previously unselected package libuv1t64:armhf.
+Preparing to unpack .../07-libuv1t64_1.50.0-2+rpi1_armhf.deb ...
+Unpacking libuv1t64:armhf (1.50.0-2+rpi1) ...
+Selecting previously unselected package bind9-libs:armhf.
+Preparing to unpack .../08-bind9-libs_1%3a9.20.30-1~deb13u1_armhf.deb ...
+Unpacking bind9-libs:armhf (1:9.20.30-1~deb13u1) ...
+Selecting previously unselected package bind9-host.
+Preparing to unpack .../09-bind9-host_1%3a9.20.30-1~deb13u1_armhf.deb ...
+Unpacking bind9-host (1:9.20.30-1~deb13u1) ...
+Selecting previously unselected package bind9-dnsutils.
+Preparing to unpack .../10-bind9-dnsutils_1%3a9.20.30-1~deb13u1_armhf.deb ...
+Unpacking bind9-dnsutils (1:9.20.30-1~deb13u1) ...
+Selecting previously unselected package libip4tc2:armhf.
+Preparing to unpack .../11-libip4tc2_1.8.11-2_armhf.deb ...
+Unpacking libip4tc2:armhf (1.8.11-2) ...
+Selecting previously unselected package libip6tc2:armhf.
+Preparing to unpack .../12-libip6tc2_1.8.11-2_armhf.deb ...
+Unpacking libip6tc2:armhf (1.8.11-2) ...
+Selecting previously unselected package iptables.
+Preparing to unpack .../13-iptables_1.8.11-2_armhf.deb ...
+Unpacking iptables (1.8.11-2) ...
+Selecting previously unselected package tcpdump.
+Preparing to unpack .../14-tcpdump_4.99.5-2+b1_armhf.deb ...
+Unpacking tcpdump (4.99.5-2+b1) ...
+Setting up libip4tc2:armhf (1.8.11-2) ...
+Setting up liblmdb0:armhf (0.9.31-1+b1) ...
+Setting up liburcu8t64:armhf (0.15.2-2) ...
+Setting up tcpdump (4.99.5-2+b1) ...
+Setting up libip6tc2:armhf (1.8.11-2) ...
+Setting up libmaxminddb0:armhf (1.12.2-1) ...
+Setting up libfstrm0:armhf (0.6.1-1+b1) ...
+Setting up libuv1t64:armhf (1.50.0-2+rpi1) ...
+Setting up libjemalloc2:armhf (5.3.0-3) ...
+Setting up libprotobuf-c1:armhf (1.5.1-1) ...
+Setting up dnsmasq (2.91-1+deb13u2) ...
+Created symlink '/etc/systemd/system/multi-user.target.wants/dnsmasq.service' → '/usr/lib/systemd/system/dnsmasq.service'.
+Setting up bind9-libs:armhf (1:9.20.30-1~deb13u1) ...
+Setting up iptables (1.8.11-2) ...
+update-alternatives: using /usr/sbin/iptables-legacy to provide /usr/sbin/iptables (iptables) in auto mode
+update-alternatives: using /usr/sbin/ip6tables-legacy to provide /usr/sbin/ip6tables (ip6tables) in auto mode
+update-alternatives: using /usr/sbin/iptables-nft to provide /usr/sbin/iptables (iptables) in auto mode
+update-alternatives: using /usr/sbin/ip6tables-nft to provide /usr/sbin/ip6tables (ip6tables) in auto mode
+update-alternatives: using /usr/sbin/arptables-nft to provide /usr/sbin/arptables (arptables) in auto mode
+update-alternatives: using /usr/sbin/ebtables-nft to provide /usr/sbin/ebtables (ebtables) in auto mode
+Setting up bind9-host (1:9.20.30-1~deb13u1) ...
+Setting up bind9-dnsutils (1:9.20.30-1~deb13u1) ...
+Processing triggers for man-db (2.13.1-1) ...
+Processing triggers for libc-bin (2.41-12+rpt2+deb13u6) ...
+
+===== 12:08:09 - 2. Bascule systemd-networkd -> NetworkManager =====
+DEVICE  TYPE      STATE                                  CONNECTION         
+eth0    ethernet  connected                              Wired connection 1 
+eth1    ethernet  connecting (getting IP configuration)  Wired connection 2 
+lo      loopback  connected (externally)                 lo                 
+
+===== 12:08:57 - 3. Connexions NetworkManager : wan-salle et pont br0 =====
+Connection 'Wired connection 2' (f3809901-a670-3b79-a54a-ffc9f7565b3e) successfully deleted.
+Connection 'br0' (bc36b3c5-53e5-4896-9040-b641bd1aa46d) successfully added.
+Connection 'br0-eth1' (2db31ce1-cc4d-42dc-b2de-35112cf5bc14) successfully added.
+Connection successfully activated (controller waiting for ports) (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/19)
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/21)
+
+===== 12:09:05 - 4. dnsmasq : DHCP et DNS du LAN =====
+dnsmasq: syntax check OK.
+
+===== 12:09:32 - 5. Routage et NAT, avec persistance =====
+net.ipv4.ip_forward = 1
+Created symlink '/etc/systemd/system/multi-user.target.wants/nat-ssir.service' → '/etc/systemd/system/nat-ssir.service'.
+
+===== 12:10:29 - 6. Contrôle d'intégrité des fichiers créés (octets nuls = corruption) =====
+OK        /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+OK        /etc/NetworkManager/system-connections/br0-eth1.nmconnection
+OK        /etc/NetworkManager/system-connections/br0.nmconnection
+OK        /etc/NetworkManager/system-connections/wan-salle.nmconnection
+OK        /etc/dnsmasq.d/ssir-g1.conf
+OK        /etc/systemd/system/dnsmasq.service.d/override.conf
+OK        /etc/sysctl.d/99-router.conf
+OK        /usr/local/sbin/nat-ssir.sh
+OK        /etc/systemd/system/nat-ssir.service
+
+===== 12:10:30 - 7. Bilan =====
+active
+active
+active
+enabled
+disabled
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+eth0             UP             192.168.1.31/24 2a01:cb19:xxxx:xxxx:e8e1:dfb4:3f59:cbe0/64 fe80::df28:6126:5c9b:fb3e/64 
+eth1             UP             
+br0              UP             192.168.51.1/24 fe80::9eeb:e8ff:fec3:c153/64 
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     all  --  br0    eth0    0.0.0.0/0            0.0.0.0/0            ctstate NEW,RELATED,ESTABLISHED
+    0     0 ACCEPT     all  --  eth0   br0     0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+Chain POSTROUTING (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    1    88 MASQUERADE  all  --  *      eth0    0.0.0.0/0            0.0.0.0/0           
+throttled=0x50000
+===== TERMINÉ =====

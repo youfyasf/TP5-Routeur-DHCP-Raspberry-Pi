@@ -1,0 +1,29 @@
+# TP5 réel - Quel gestionnaire réseau ? Puis bascule systemd-networkd -> NetworkManager
+
+ssir@rpi-ssir:~ $ systemctl is-active NetworkManager systemd-networkd dhcpcd
+inactive
+active
+inactive
+ssir@rpi-ssir:~ $ dpkg -l | grep -E "network-manager|netplan|dhcpcd" | awk '{print $2, $3}'
+dhcpcd-base 1:10.1.0-11+deb13u5
+libnetplan1:armhf 1.1.2-7+rpt1
+netplan-generator 1.1.2-7+rpt1
+netplan.io 1.1.2-7+rpt1
+network-manager 1.52.1-1+rpt4
+network-manager-l10n 1.52.1-1+rpt4
+python3-netplan 1.1.2-7+rpt1
+rpi-cloud-init-mods 1:20260119
+ssir@rpi-ssir:~ $ ip route
+default via 192.168.1.1 dev eth0 proto dhcp src 192.168.1.31 metric 1024
+192.168.1.0/24 dev eth0 proto kernel scope link src 192.168.1.31 metric 1024
+# -> cloud-init + systemd-networkd (metric 1024) ; NetworkManager installé mais arrêté
+
+## Bascule (voir configs/networkmanager/bascule_networkd_vers_nm.sh) ; session SSH figée puis revenue
+ssir@rpi-ssir:~ $ systemctl is-active NetworkManager systemd-networkd
+active
+inactive
+ssir@rpi-ssir:~ $ nmcli device
+DEVICE  TYPE      STATE                                  CONNECTION
+eth0    ethernet  connected                              Wired connection 1
+eth1    ethernet  connecting (getting IP configuration)  Wired connection 2
+lo      loopback  connected (externally)                 lo

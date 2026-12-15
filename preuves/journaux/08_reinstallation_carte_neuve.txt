@@ -1,0 +1,79 @@
+# TP5 réel - Carte neuve : premier démarrage, puis reconfiguration automatique (scripts/tp5-config.sh)
+
+## Réglages d'Imager non appliqués : création du compte à l'écran, SSH activé à la console (capture 21)
+ssir@raspberrypi:~ $ sudo raspi-config nonint do_hostname rpi-ssir
+ssir@raspberrypi:~ $ sudo raspi-config nonint do_configure_keyboard fr
+ssir@raspberrypi:~ $ sudo timedatectl set-timezone Europe/Paris
+ssir@raspberrypi:~ $ dmesg | grep -ciE "ext4.*error"
+0
+ssir@raspberrypi:~ $ vcgencmd get_throttled
+throttled=0x50000
+
+## Lancement en arrière-plan
+ssir@raspberrypi:~ $ sudo systemd-run --unit=tp5-config /bin/bash /home/ssir/tp5-config.sh
+Running as unit: tp5-config.service; invocation ID: 63f55b4cad254406b3907a205370ec96
+
+## Extrait de ~/tp5-config.log
+===== 12:08:09 - 2. Bascule systemd-networkd -> NetworkManager =====
+DEVICE  TYPE      STATE                                  CONNECTION
+eth0    ethernet  connected                              Wired connection 1
+eth1    ethernet  connecting (getting IP configuration)  Wired connection 2
+lo      loopback  connected (externally)                 lo
+
+===== 12:08:57 - 3. Connexions NetworkManager : wan-salle et pont br0 =====
+Connection 'Wired connection 2' (f3809901-a670-3b79-a54a-ffc9f7565b3e) successfully deleted.
+Connection 'br0' (bc36b3c5-53e5-4896-9040-b641bd1aa46d) successfully added.
+Connection 'br0-eth1' (2db31ce1-cc4d-42dc-b2de-35112cf5bc14) successfully added.
+Connection successfully activated (controller waiting for ports) (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/19)
+Connection successfully activated (D-Bus active path: /org/freedesktop/NetworkManager/ActiveConnection/21)
+
+===== 12:09:05 - 4. dnsmasq : DHCP et DNS du LAN =====
+dnsmasq: syntax check OK.
+
+===== 12:09:32 - 5. Routage et NAT, avec persistance =====
+net.ipv4.ip_forward = 1
+Created symlink '/etc/systemd/system/multi-user.target.wants/nat-ssir.service' → '/etc/systemd/system/nat-ssir.service'.
+
+===== 12:10:29 - 6. Contrôle d'intégrité des fichiers créés (octets nuls = corruption) =====
+OK        /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
+OK        /etc/NetworkManager/system-connections/br0-eth1.nmconnection
+OK        /etc/NetworkManager/system-connections/br0.nmconnection
+OK        /etc/NetworkManager/system-connections/wan-salle.nmconnection
+OK        /etc/dnsmasq.d/ssir-g1.conf
+OK        /etc/systemd/system/dnsmasq.service.d/override.conf
+OK        /etc/sysctl.d/99-router.conf
+OK        /usr/local/sbin/nat-ssir.sh
+OK        /etc/systemd/system/nat-ssir.service
+
+===== 12:10:30 - 7. Bilan =====
+active
+active
+active
+enabled
+disabled
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+eth0             UP             192.168.1.31/24 2a01:cb19:xxxx:xxxx:e8e1:dfb4:3f59:cbe0/64 fe80::df28:6126:5c9b:fb3e/64
+eth1             UP
+br0              UP             192.168.51.1/24 fe80::9eeb:e8ff:fec3:c153/64
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination
+    0     0 ACCEPT     all  --  br0    eth0    0.0.0.0/0            0.0.0.0/0            ctstate NEW,RELATED,ESTABLISHED
+    0     0 ACCEPT     all  --  eth0   br0     0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+Chain POSTROUTING (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination
+    1    88 MASQUERADE  all  --  *      eth0    0.0.0.0/0            0.0.0.0/0
+throttled=0x50000
+===== TERMINÉ =====
+
+## Test depuis le PC Ubuntu (12:15)
+yousfi@router:~$ ip -br a show enp0s25
+enp0s25          UP             192.168.51.50/24 fe80::bdc5:d3d1:31df:295f/64
+yousfi@router:~$ ping -c 2 deb.debian.org
+64 bytes from 151.101.194.132 (151.101.194.132): icmp_seq=1 ttl=57 time=13.9 ms
+64 bytes from 151.101.194.132 (151.101.194.132): icmp_seq=2 ttl=57 time=13.6 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+yousfi@router:~$ tracepath -n -m 3 8.8.8.8
+ 1:  192.168.51.1                                          0.997ms
+ 1:  192.168.51.1                                          0.765ms
+ 2:  192.168.1.1                                           2.015ms
+ 3:  no reply

@@ -1,0 +1,25 @@
+# TP5 réel - Test de persistance : redémarrage du Raspberry Pi (carte neuve)
+
+ssir@raspberrypi:~ $ sync && sudo reboot
+client_loop: send disconnect: Broken pipe
+yousfi@LAPTOP-IQGT8RPT:~$ ssh ssir@192.168.1.31          # connexion par clé, sans mot de passe
+Linux rpi-ssir 6.18.65+rpt-rpi-v6 #1 Raspbian 1:6.18.65-1+rpt1 (2026-11-27) armv6l
+ssir@rpi-ssir:~ $ hostname
+rpi-ssir
+ssir@rpi-ssir:~ $ systemctl is-active NetworkManager dnsmasq nat-ssir
+active
+active
+active
+ssir@rpi-ssir:~ $ ip -br a show br0
+br0              UP             192.168.51.1/24 fe80::9eeb:e8ff:fec3:c153/64
+ssir@rpi-ssir:~ $ sudo iptables -t nat -L POSTROUTING -n | grep MASQUERADE
+MASQUERADE  all  --  0.0.0.0/0            0.0.0.0/0
+ssir@rpi-ssir:~ $ dmesg | grep -ciE "ext4.*error"
+0
+
+## PC Ubuntu, après le redémarrage du Pi (12:27)
+yousfi@router:~$ ping -c 2 deb.debian.org
+PING debian.map.fastlydns.net (151.101.194.132) 56(84) bytes of data.
+64 bytes from 151.101.194.132 (151.101.194.132): icmp_seq=1 ttl=57 time=14.1 ms
+64 bytes from 151.101.194.132 (151.101.194.132): icmp_seq=2 ttl=57 time=13.2 ms
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms

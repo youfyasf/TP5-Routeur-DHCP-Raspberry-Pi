@@ -1,0 +1,29 @@
+# TP5 réel - dnsmasq (configs/dnsmasq/ssir-g1.conf) et premier bail du PC Ubuntu
+
+ssir@rpi-ssir:~ $ sudo dnsmasq --test
+dnsmasq: syntax check OK.
+ssir@rpi-ssir:~ $ sudo ss -lunp | grep dnsmasq
+UNCONN 0      0                        127.0.0.1:53         0.0.0.0:*    users:(("dnsmasq",pid=1965,fd=8))
+UNCONN 0      0                     192.168.51.1:53         0.0.0.0:*    users:(("dnsmasq",pid=1965,fd=6))
+UNCONN 0      0                          0.0.0.0:67         0.0.0.0:*    users:(("dnsmasq",pid=1965,fd=4))
+UNCONN 0      0                            [::1]:53               *:*    users:(("dnsmasq",pid=1965,fd=12))
+UNCONN 0      0      [fe80::9eeb:e8ff:fec3:c153]:53               *:*    users:(("dnsmasq",pid=1965,fd=10))
+# -> DNS uniquement sur le LAN (192.168.51.1) et localhost, jamais sur 192.168.1.31 (côté salle)
+
+## PC Ubuntu (client du LAN) : renouvellement du bail
+yousfi@router:~$ sudo nmcli device disconnect enp0s25 ; sudo nmcli device connect enp0s25
+yousfi@router:~$ ip -br a show enp0s25
+enp0s25          UP             192.168.51.50/24 fe80::bdc5:d3d1:31df:295f/64
+yousfi@router:~$ ip route
+default via 192.168.51.1 dev enp0s25 proto dhcp src 192.168.51.50 metric 20100
+192.168.51.0/24 dev enp0s25 proto kernel scope link src 192.168.51.50 metric 100
+# (autres routes du PC : docker0 172.17.0.0/16, lxdbr0 et bridges 10.x - aucun conflit avec 192.168.51.0/24)
+
+## Côté Raspberry Pi
+ssir@rpi-ssir:~ $ cat /var/lib/misc/dnsmasq.leases
+0 e0:18:77:08:1e:83 192.168.51.50 pc-ubuntu 01:e0:18:77:08:1e:83
+ssir@rpi-ssir:~ $ sudo journalctl -u dnsmasq --no-pager | grep -E "DHCP(ACK|OFFER)" | tail -n 4
+Dec 15 08:03:29 rpi-ssir dnsmasq-dhcp[1965]: 4113799821 DHCPOFFER(br0) 192.168.51.50 e0:18:77:08:1e:83
+Dec 15 08:03:29 rpi-ssir dnsmasq-dhcp[1965]: 4113799821 DHCPACK(br0) 192.168.51.50 e0:18:77:08:1e:83 pc-ubuntu
+Dec 15 08:05:35 rpi-ssir dnsmasq-dhcp[1965]: 2059534631 DHCPACK(br0) 192.168.51.50 e0:18:77:08:1e:83 pc-ubuntu
+# (heures en UTC : le fuseau Europe/Paris a été réglé juste après)
