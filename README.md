@@ -22,7 +22,7 @@
 
 Ce dépôt complète le **TP5 réalisé en environnement virtualisé** ([TP5-Routeur-DHCP-Debian](https://github.com/youfyasf/TP5-Routeur-DHCP-Debian)). Cette version sur matériel réel, a été réalisée après la version virtualisé.
 
-Grâce à un ami, j'ai pu récupérer **le mardi 15 décembre**, la veille de la clôture des dépôts, un nano-ordinateur **Raspberry Pi 1 Model B+** : processeur 700 MHz, 512 Mo de RAM, un seul port RJ45 et pas de Wi-Fi. J'en ai profité pour **transposer le TP5 sur du matériel réel**, en reprenant les configurations validées en virtuel :
+Grâce à un ami, j'ai pu récupérer **le mardi 15 décembre matin**, avant la clôture des dépôts, un nano-ordinateur **Raspberry Pi 1 Model B+** : processeur 700 MHz, 512 Mo de RAM, un seul port RJ45 et pas de Wi-Fi. J'en ai profité pour **transposer le TP5 sur du matériel réel**, en reprenant les configurations validées en virtuel :
 
 - le pont `br0` ;
 - dnsmasq ;
