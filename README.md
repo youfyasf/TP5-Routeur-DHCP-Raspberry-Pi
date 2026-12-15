@@ -2,7 +2,7 @@
 
 **Auteur :** Youcef Yousfi - STRI 5A, UPSSITECH
 **Enseignant :** Fabrice Crasnier
-**Version virtualisée de référence :** [TP5-Routeur-DHCP-Debian](https://github.com/youfyasf/TP5-Routeur-DHCP-Debian)
+**version sur matériel réel, réalisée après la version virtualisé :** [TP5-Routeur-DHCP-Debian](https://github.com/youfyasf/TP5-Routeur-DHCP-Debian)
 
 ## Sommaire
 
